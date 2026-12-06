@@ -1,8 +1,8 @@
 import streamlit as st
 from pypdf import PdfReader
 
-st.title("المشروع بتاعنا")
-st.write("جرب البرنامج هنا")
+st.title("smart study assistant")
+st.write("[جرب البرنامج هنا")
 
 uploaded_file = st.file_uploader("ارفع ملف", type=["pdf", "txt"])
 

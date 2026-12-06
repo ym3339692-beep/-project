@@ -1,3 +1,5 @@
 streamlit
 pypdf
 PymuPDF
+python-docx
+google-generativeai

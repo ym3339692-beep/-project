@@ -1,28 +1,24 @@
-from google import genai
 import os
+import google.generativeai as genai
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 def generate_review_questions(lecture_text: str) -> str:
     if not lecture_text or lecture_text.strip() == "":
-        return "عذراً، نص المحاضرة فارغ"
+        return "عذرا، نص المحاضرة فارغ"
 
     prompt = f"""
-اقرأ نص المحاضرة التالي بعناية، ثم قم بتوليد أسئلة مراجعة شاملة ومفيدة للطلاب تتضمن:
-1. أسئلة اختيار من متعدد (MCQs) مع تحديد الإجابة الصحيحة
-2. أسئلة مقالية قصيرة تختبر الفهم والتحليل
+    اقرأ نص المحاضرة التالي بعناية، ثم قم بتوليد أسئلة مراجعة شاملة:
+    1. أسئلة اختيار من متعدد (MCQs) مع تحديد الإجابة الصحيحة
+    2. أسئلة مقالية قصيرة مع الإجابة النموذجية
 
-نص المحاضرة:
-{lecture_text}
-
-اجعل التنسيق منظم وواضح تماماً.
-"""
+    نص المحاضرة:
+    {lecture_text}
+    """
 
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
+        response = model.generate_content(prompt)
         return response.text
     except Exception as e:
-        return f"حدث خطأ أثناء توليد الأسئلة: {e}"
+        return f"حدث خطأ: {e}"

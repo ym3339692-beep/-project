@@ -1,7 +1,7 @@
 from ai_connect import ask_ai
 
 
-def summarize_text(text: str) -> str:
+def summarize(text: str) -> str:
     """
     تستقبل نص المحاضرة وترجع ملخصًا منظمًا باستخدام Gemini.
     """

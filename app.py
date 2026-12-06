@@ -4,7 +4,7 @@ import streamlit as st
 from pdf_reader import read_pdf
 from file_reader import read_file
 from summarize import summarize
-from questions import generate_ review_questions
+from questions import generatereview_questions
 from words import explain_words
 
 st.title("Smart study Assistant")

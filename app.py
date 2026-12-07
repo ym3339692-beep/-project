@@ -27,14 +27,14 @@ if uploaded_file is not None:
         st.success("تم قراءة الملف بنجاح")
         st.write(text[:500] + "...")
 
-        action = st.radio("عايز تعمل ايه؟", ["تلخيص", "مراجعة", "شرح كلمات صعبة"])
+        action = st.radio("عايز تعمل ايه؟", ["تلخيص", "أسئلة مراجعة", "شرح كلمات صعبة"])
 
         if st.button("نفذ"):
             with st.spinner("جاري التنفيذ..."):
                 try:
                     if action == "تلخيص":
                         result = summarize(text[:8000])
-                    elif action == "مراجعة":
+                    elif action == "أسئلة مراجعة":
                         result = generate_review_questions(text[:8000])
                     elif action == "شرح كلمات صعبة":
                         result = explain_words(text[:8000])

@@ -7,8 +7,8 @@ from summarize import summarize
 from questions import make_questions
 from words import explain_words
 
-st.set_page_config(page_title="Smart Stuy Assistant", page_icon="📚")
-st.title("")
+st.set_page_config(page_title="مساعد المذاكرة", page_icon="📚")
+st.title("Smart Stuy Assistant")
 st.write("ارفع ملف PDF أو Word أو صورة وهنلخصهولك")
 
 uploaded_file = st.file_uploader("ارفع الملف", type=["pdf", "docx", "txt", "png", "jpg", "jpeg"])

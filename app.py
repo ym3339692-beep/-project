@@ -16,10 +16,10 @@ if uploaded:
         tmp.write(uploaded.getvalue())
         path = tmp.name
 
-    text = read_pdf(path) if suffix.lower() == ".pdf" else read_file(path)
+        text = read_pdf(path) if suffix.lower() == ".pdf" else read_file(path)
 
-    action = st.radio("اختار", ["لخّص", "أسئلة", "اشرح الكلمات"])
-    if st.button("ابدأ"):
-        with st.spinner("جارٍ المعالجة..."):
+        action = st.radio("اختار", ["لخّص", "أسئلة", "اشرح الكلمات"])
+        if st.button("ابدأ"):
+            with st.spinner("جارٍ المعالجة..."):
             funcs = {"لخّص": summarize, "أسئلة": generate_review_questions, "اشرح الكلمات": explain_words}
             st.write(funcs[action](text))

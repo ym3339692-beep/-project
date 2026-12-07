@@ -4,7 +4,7 @@ import streamlit as st
 from pdf_reader import read_pdf
 from file_reader import read_file
 from summarize import summarize
-from questions import generate_review_questions
+from questions import make_questions
 from words import explain_words
 
 st.set_page_config(page_title="مساعد المذاكرة", page_icon="📚")
@@ -35,7 +35,7 @@ if uploaded_file is not None:
                     if action == "تلخيص":
                         result = summarize(text[:8000])
                     elif action == "أسئلة مراجعة":
-                        result = generate_review_questions(text[:8000])
+                        result = make_questions(text[:8000])
                     elif action == "شرح كلمات صعبة":
                         result = explain_words(text[:8000])
                     st.write(result)

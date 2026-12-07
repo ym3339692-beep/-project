@@ -8,6 +8,6 @@ def ask_ai(prompt: str) -> str:
     if not api_key:
         raise ValueError("GEMINI_API_KEY not found")
     genai.configure(api_key=api_key)
-    model = genai.GenerativeModel("gemini-2.0-flash")
+    model = genai.GenerativeModel("gemini-2.5-flash")
     response = model.generate_content(prompt[:8000])
     return (response.text or "").strip()

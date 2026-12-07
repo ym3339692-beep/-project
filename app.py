@@ -7,19 +7,37 @@ from summarize import summarize
 from questions import make_questions
 from words import explain_words
 
-st.title("Smart study Assistant")
-uploaded = st.file_uploader("ارفع ملف", type=["pdf", "docx", "txt"])
+st.set_page_config(page_title="Smart Stuy Assistant", page_icon="📚")
+st.title("")
+st.write("ارفع ملف PDF أو Word أو صورة وهنلخصهولك")
 
-if uploaded:
-    suffix = os.path.splitext(uploaded.name)[1]
+uploaded_file = st.file_uploader("ارفع الملف", type=["pdf", "docx", "txt", "png", "jpg", "jpeg"])
+
+if uploaded_file is not None:
+    st.write("تم رفع الملف:", uploaded_file.name)
+    suffix = os.path.splitext(uploaded_file.name)[1]
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-        tmp.write(uploaded.getvalue())
-        path = tmp.name
-
-    text = read_pdf(path) if suffix.lower() == ".pdf" else read_file(path)
-
-    action = st.radio("اختار", ["لخّص", "أسئلة", "اشرح الكلمات"])
-    if st.button("ابدأ"):
-        with st.spinner("جارٍ المعالجة..."):
-            funcs = {"لخّص": summarize, "أسئلة": make_questions, "اشرح الكلمات": explain_words}
-            st.write(funcs[action](text))
+        tmp.write(uploaded_file.getvalue())
+        tmp_path = tmp.name
+    try:
+        if uploaded_file.name.lower().endswith(".pdf"):
+            text = read_pdf(tmp_path)
+        else:
+            text = read_file(tmp_path)
+        st.success("تم قراءة الملف بنجاح")
+        st.write(text[:500] + "...")
+        action = st.radio("عايز تعمل ايه؟", ["تلخيص", "أسئلة مراجعة", "شرح كلمات صعبة"])
+        if st.button("نفذ"):
+            with st.spinner("جاري التنفيذ..."):
+                try:
+                    if action == "تلخيص":
+                        result = summarize(text[:8000])
+                    elif action == "أسئلة مراجعة":
+                        result = make_questions(text[:8000])
+                    elif action == "شرح كلمات صعبة":
+                        result = explain_words(text[:8000])
+                    st.write(result)
+                except Exception as e:
+                    st.error(f"حصل خطأ: {e}")
+    except Exception as e:
+        st.error(f"حصل خطأ في قراءة الملف: {e}")

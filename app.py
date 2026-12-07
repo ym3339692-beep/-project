@@ -7,7 +7,7 @@ from summarize import summarize
 from questions import make_questions
 from words import explain_words
 
-st.title("اSmart study Assistant")
+st.title("Smart study Assistant")
 uploaded = st.file_uploader("ارفع ملف", type=["pdf", "docx", "txt"])
 
 if uploaded:

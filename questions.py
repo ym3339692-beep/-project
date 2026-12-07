@@ -1,8 +1,7 @@
 import os
-import google.generativeai as genai
+from ai_ connect import ask_ai
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel("gemini-2.5-flash")
+
 
 def generate_review_questions(lecture_text: str) -> str:
     if not lecture_text or lecture_text.strip() == "":
@@ -17,8 +16,4 @@ def generate_review_questions(lecture_text: str) -> str:
     {lecture_text}
     """
 
-    try:
-        response = model.generate_content(prompt)
-        return response.text
-    except Exception as e:
-        return f"حدث خطأ: {e}"
+    return ask_ai(prompt)

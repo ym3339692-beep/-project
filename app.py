@@ -21,5 +21,5 @@ if uploaded:
         action = st.radio("اختار", ["لخّص", "أسئلة", "اشرح الكلمات"])
         if st.button("ابدأ"):
             with st.spinner("جارٍ المعالجة..."):
-            funcs = {"لخّص": summarize, "أسئلة": generate_review_questions, "اشرح الكلمات": explain_words}
+                funcs = {"لخّص": summarize, "أسئلة": generate_review_questions, "اشرح الكلمات": explain_words}
             st.write(funcs[action](text))

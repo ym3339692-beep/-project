@@ -1,19 +1,14 @@
-import os
-from ai_ connect import ask_ai
+from ai_connect import ask_ai
 
 
-
-def generate_review_questions(lecture_text: str) -> str:
-    if not lecture_text or lecture_text.strip() == "":
-        return "عذرا، نص المحاضرة فارغ"
-
-    prompt = f"""
-    اقرأ نص المحاضرة التالي بعناية، ثم قم بتوليد أسئلة مراجعة شاملة:
-    1. أسئلة اختيار من متعدد (MCQs) مع تحديد الإجابة الصحيحة
-    2. أسئلة مقالية قصيرة مع الإجابة النموذجية
-
-    نص المحاضرة:
-    {lecture_text}
-    """
-
+def make_questions(text):
+    """يبعت نص المحاضرة للذكاء الاصطناعي ويرجّع أسئلة مراجعة."""
+    prompt = (
+        "اعمل 10 أسئلة مراجعة من النص التالي، باللغة العربية.\n"
+        "- 5 أسئلة اختيار من متعدد (أربع اختيارات لكل سؤال).\n"
+        "- 5 أسئلة إجابة قصيرة.\n"
+        "- اكتب الإجابات الصحيحة في آخر الرد.\n"
+        "- اعتمد على النص فقط.\n\n"
+        "النص:\n" + text
+    )
     return ask_ai(prompt)
